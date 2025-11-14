@@ -1,0 +1,29 @@
+import webbrowser
+# DALL-E 3 requires version 1.0.0 or later of the openai-python library.
+import os
+from openai import AzureOpenAI
+import json
+
+# You will need to set these environment variables or edit the following values.
+endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "https://ainuoaiserv.openai.azure.com/")
+api_version = os.getenv("OPENAI_API_VERSION", "2024-04-01-preview")
+deployment = os.getenv("DEPLOYMENT_NAME", "giri_dall-e-3")
+api_key = "you key here"
+
+client = AzureOpenAI(
+    api_version=api_version,
+    azure_endpoint=endpoint,
+    api_key=api_key,
+)
+prompt1 = input("Please enter your image description: ")
+result = client.images.generate(
+    model=deployment,
+    prompt=prompt1,
+    n=1,
+    style="vivid",
+    quality="standard",
+)
+
+image_url = json.loads(result.model_dump_json())['data'][0]['url']
+print(image_url)
+webbrowser.open(image_url)
